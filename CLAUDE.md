@@ -1,0 +1,1 @@
+You are helping me update an already existing alfred workflow for viewing Jira tickets in a way that works for me.
