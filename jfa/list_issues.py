@@ -10,6 +10,7 @@ from typing import cast
 from urllib.parse import urlparse
 
 import jfa.core as core
+import jfa.starred as starred
 from jfa.types import Issue, Result
 
 # The maximum number of results to list
@@ -77,8 +78,12 @@ def get_result_from_issue(issue: Issue) -> Result:
     if parent_summary:
         subtitle += f" - {parent_summary}"
 
+    # Check if issue is starred and prepend star emoji to title
+    is_starred = starred.is_starred(issue_key)
+    title = f"⭐ {issue_summary}" if is_starred else issue_summary
+
     return {
-        "title": issue_summary,
+        "title": title,
         "subtitle": subtitle,
         "arg": issue["id"],
         "icon": {"path": get_issue_type_icon(issue)},
@@ -182,6 +187,26 @@ def get_result_list(query_str: str) -> list[Result]:
         },
     )
     results = [get_result_from_issue(issue) for issue in issues]
+
+    # For empty queries, sort results to show starred issues first
+    # (starred issues sorted by most recently starred, then other issues)
+    if not query_str:
+        starred_keys = starred.get_starred_issue_keys()
+        if starred_keys:
+            # Create a mapping of issue_key to priority (lower = higher priority)
+            starred_priority = {key: i for i, key in enumerate(starred_keys)}
+
+            # Sort results: starred first (by starred order), then others
+            def sort_key(result: Result) -> tuple[int, int]:
+                issue_key = result["variables"]["issue_key"]
+                if issue_key in starred_priority:
+                    # Starred: priority based on starred order
+                    return (0, starred_priority[issue_key])
+                else:
+                    # Not starred: comes after all starred
+                    return (1, 0)
+
+            results.sort(key=sort_key)
 
     return results
 
