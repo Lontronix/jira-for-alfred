@@ -56,19 +56,22 @@ Type `jira` followed by your search term:
 
 When an issue is selected, you can perform the following actions:
 
-- **Enter** - Toggle star ⭐ (add/remove issue from starred list)
-- **Cmd+Enter** - Copy issue in format: `[ABC-123] Issue Title`
-- **Option+Enter** - Copy as markdown link: `[[ABC-123] Issue Title](https://...)`
+- **Enter** - Open issue in browser
+- **Ctrl+Option** - Copy ticket ID (e.g., `NBS-1448`)
+- **Ctrl+Cmd** - Copy issue summary in format: `[ABC-123] Issue Title`
+- **Option+Cmd** - Copy issue URL
+- **Cmd** - Copy as markdown link: `[[ABC-123] Issue Title](https://...)`
+- **Cmd+Shift** - Toggle star ⭐ (add/remove issue from starred list)
 
 ### Starring Issues
 
-Press **Enter** on any issue to star it. Starred issues:
+Press **Cmd+Shift** on any issue to star it. Starred issues:
 - Display with a ⭐ emoji before the title
 - Appear at the top of the list when you type `jira` with no query
 - Are sorted by most recently starred first
 - Persist across Alfred restarts
 
-Press **Enter** again on a starred issue to unstar it.
+Press **Cmd+Shift** again on a starred issue to unstar it.
 
 **Storage:** Starred issues are stored locally in:
 ```
